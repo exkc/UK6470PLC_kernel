@@ -1,0 +1,64 @@
+
+#ifndef _MDRV_DEMOD_ST_H_
+#define _MDRV_DEMOD_ST_H_
+
+#include "mdrv_types.h"
+
+typedef struct DEMOD_REG_s
+{
+    U32 u32Address;
+    U8  u8Value;
+} DEMOD_REG_t, *pDEMOD_REG_t;
+//mstar 0901 update
+typedef enum DEMOD_STANDARD_TYPE_e
+{
+    DEMOD_STANDARD_UNKNOWN = 0,
+    DEMOD_STANDARD_DVBT,
+    DEMOD_STANDARD_DVBC,
+    DEMOD_STANDARD_ATSC,
+    DEMOD_STANDARD_VIF,
+    DEMOD_STANDARD_ISDBT,
+    DEMOD_STANDARD_DTMB
+} DEMOD_STANDARD_TYPE_t;
+
+typedef enum TUNER_TYPE_e
+{
+    TUNER_TYPE_UNKNOWN = 0,
+    TUNER_TYPE_INNOTEK,
+    TUNER_TYPE_SANYO,
+} TUNER_TYPE_t;
+
+typedef struct _s_ISDBT_INITIAL_PARAMETERS
+{
+	  U16 u16DMD_ISDBT_TUNER_IF_KHZ;
+	  U8  u8DMD_ISDBT_TUNER_IS_IQ_SWAP;
+	  U16 u16DMD_ISDBT_AGC_REF_VALUE;
+	  U32 u32DMD_ISDBT_TDI_START_ADDR;
+}s_ISDBT_INITIAL_PARAMETERS;
+
+typedef struct s_DTMB_INITIAL_PARAMETERS
+{
+	  U16 u16DMD_DTMB_TUNER_IF_KHZ;
+	  U8  u8DMD_DTMB_TUNER_IS_IQ_SWAP;
+	  U16 u16DMD_DTMB_AGC_REF_VALUE;
+	  U32 u32DMD_DTMB_TDI_START_ADDR;
+}s_DTMB_INITIAL_PARAMETERS;
+
+
+// 0402 change for tuner option
+ typedef struct DEMOD_DSP_PARAM_s
+{
+       DEMOD_STANDARD_TYPE_t eDSP_Type;
+       TUNER_TYPE_t  eTuner_Type;
+       s_ISDBT_INITIAL_PARAMETERS sIsdbtInitialParamTable;
+       s_DTMB_INITIAL_PARAMETERS sDtmbInitialParamTable;
+} DEMOD_DSP_PARAM_t, *pDEMOD_DSP_PARAM_t;
+
+typedef struct
+{
+    U8 sdram_state;
+    U8 sram_state;
+} DEMOD_DVBEXT_STATE_t, *pDEMOD_DVBEXT_STATE_t;
+
+#endif
+

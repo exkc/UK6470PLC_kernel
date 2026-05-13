@@ -1,0 +1,7 @@
+config MSTAR_DVFS
+bool "Mstar Dynamic Voltage and Frequency Scaling"
+default n
+
+---help---
+    To enable or to disable Mstar dynamic voltage and frequency scaling mechanism
+

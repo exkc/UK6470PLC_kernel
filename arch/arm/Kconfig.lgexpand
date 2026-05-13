@@ -1,0 +1,88 @@
+#
+# LG kernel expand  configuration
+# CONFIG_LG_KERNEL_EXPAND
+#
+menu "LG kernel expand"
+
+config LG_CHANGE
+	tristate "LG Change"
+	default y
+	help
+	  lg change
+
+config LG_KERNEL_EXPAND
+	tristate "LG Kernel Expand support"
+	default y
+	help
+	  lg kernel expand support the function of the LG
+
+	  If unsure, say Y.
+
+config LG_MEM_DEVICE
+        bool "LG MEM DEVICE support"
+        depends on LG_KERNEL_EXPAND
+        default y
+        help
+        it support the debug info to LG's debug framework
+        If unsure, say N.
+  
+config LG_CHANGE_MQ_MAX
+	bool "LG chage message queue max size"
+	depends on LG_KERNEL_EXPAND
+	default y
+	help
+	  it support for gm (MQ_BYTES_MAX 3276800)
+	  Of unsure, say N.
+
+config LG_CHANGE_KEY_MAX
+	bool "LG chage input key max size"
+	depends on LG_KERNEL_EXPAND
+	default y
+	help
+	  it support for micom (KEY_MAX 0x500)
+	  Of unsure, say N.
+config LG_USER_INITCALL
+	bool "LG User Initcall support"
+	depends on LG_KERNEL_EXPAND
+	default y
+	help
+	  lg user initcall support delayed initialization for fast boot.
+	  If unsure, say N.
+
+config USER_INITCALL_USB
+	bool "LG User Initcall usb support"
+	depends on LG_KERNEL_EXPAND && LG_USER_INITCALL
+	default y
+	help
+	  lg user initcall usb support delayed initialization for fast boot.
+	  If unsure, say N.
+
+config LG_MODULE_IGNORE_SUBVER
+	bool "LG change related with insmod version check"
+	depends on LG_KERNEL_EXPAND
+	default y
+	help
+	  it support for prebuiltko
+	  Of unsure, say N.
+
+config LG_USER_INITCALL
+	bool "LG User Initcall support"
+	depends on LG_KERNEL_EXPAND
+	default y
+	help
+	  lg user initcall support delayed initialization for fast boot.
+	  If unsure, say N.
+
+config USER_INITCALL_USB
+	bool "LG User Initcall usb support"
+	depends on LG_KERNEL_EXPAND && LG_USER_INITCALL
+	default y
+	help
+	  lg user initcall usb support delayed initialization for fast boot.
+	  If unsure, say N.
+
+config LG_KLOG_PRINT
+	bool "Print kernel log when sysrq(.)"
+	default n
+
+endmenu
